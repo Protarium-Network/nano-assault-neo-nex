@@ -36,6 +36,15 @@ func StartSecureServer() {
 
 	globals.SecureServer.BindPRUDPEndPoint(globals.SecureEndpoint)
 
+	// UseStructureHeader=True if the NEX version is lower than 3.3.0
+	if globals.NEXMajor < 3 {
+		globals.AuthenticationServer.ByteStreamSettings.UseStructureHeader = true
+	} else if globals.NEXMajor == 3 && globals.NEXMinor < 3 {
+		globals.AuthenticationServer.ByteStreamSettings.UseStructureHeader = true
+	} else {
+		globals.AuthenticationServer.ByteStreamSettings.UseStructureHeader = false
+	}
+
 	globals.SecureEndpoint.OnData(func(packet nex.PacketInterface) {
 		request := packet.RMCMessage()
 		if request == nil {
