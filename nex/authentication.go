@@ -31,7 +31,13 @@ func StartAuthenticationServer() {
 	globals.AuthenticationServer.AccessKey = globals.AccessKey
 
 	// UseStructureHeader=True if the NEX version is lower than 3.3.0
-	globals.AuthenticationServer.ByteStreamSettings.UseStructureHeader = false
+	if globals.NEXMajor < 3 {
+		globals.AuthenticationServer.ByteStreamSettings.UseStructureHeader = true
+	} else if globals.NEXMajor == 3 && globals.NEXMinor < 3 {
+		globals.AuthenticationServer.ByteStreamSettings.UseStructureHeader = true
+	} else {
+		globals.AuthenticationServer.ByteStreamSettings.UseStructureHeader = false
+	}
 
 	globals.AuthenticationEndpoint.OnData(func(packet nex.PacketInterface) {
 		request := packet.RMCMessage()
