@@ -64,6 +64,8 @@ func StartAuthenticationServer() {
 		secureHost = "localhost"
 	}
 
+	buildName := os.Getenv("PN_NAN_BUILD_NAME")
+
 	secureStationURL := types.NewStationURL("")
 	secureStationURL.SetURLType(constants.StationURLPRUDPS)
 	secureStationURL.SetAddress(secureHost)
@@ -76,7 +78,7 @@ func StartAuthenticationServer() {
 
 	commonTicketGrantingProtocol.ValidateLoginData = globals.ValidateLoginData
 	commonTicketGrantingProtocol.SecureStationURL = secureStationURL
-	commonTicketGrantingProtocol.BuildName = types.NewString("")
+	commonTicketGrantingProtocol.BuildName = types.NewString(buildName)
 	commonTicketGrantingProtocol.SecureServerAccount = globals.SecureServerAccount
 
 	port, _ := strconv.Atoi(os.Getenv("PN_NAN_AUTH_PORT"))

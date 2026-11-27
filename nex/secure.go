@@ -77,6 +77,7 @@ func StartSecureServer() {
 		return nil
 	}
 
+	// TODO - Change this?
 	utilityProtocol := utility.NewProtocol()
 	utilityProtocol.AcquireNexUniqueID = func(err error, packet nex.PacketInterface, callID uint32) (*nex.RMCMessage, *nex.Error) {
 		if err != nil {
